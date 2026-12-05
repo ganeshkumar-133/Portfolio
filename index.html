@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Ganesh Kumar — Portfolio</title>
+    <style>
+      :root {
+        --bg: #07070b;
+        --card: #0e0e15;
+        --line: #1f1f2b;
+        --tx: #e9e9f0;
+        --mut: #8b8b9c;
+        --red: #ff2d3d;
+        --blue: #3b82f6;
+        color-scheme: dark;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px;
+      }
+      body {
+        background:
+          radial-gradient(900px 500px at 85% -5%, #2a0a12, transparent),
+          var(--bg);
+        color: var(--tx);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px;
+        padding-top: calc(12px + env(safe-area-inset-top, 0px));
+      }
+      nav div {
+        display: flex;
+        gap: 2px;
+        background: #0c0c12cc;
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 5px;
+        overflow-x: auto;
+        max-width: 100%;
+      }
+      nav a {
+        color: var(--mut);
+        text-decoration: none;
+        font-size: 13px;
+        padding: 6px 14px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      nav a:hover {
+        color: #fff;
+        background: #ffffff12;
+      }
+      nav a.cta {
+        background: var(--red);
+        color: #fff;
+      }
+      section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 90px 22px;
+      }
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        align-items: center;
+        padding-top: 110px;
+        position: relative;
+      }
+      .big {
+        position: absolute;
+        left: 12px;
+        top: 70px;
+        max-width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: clamp(60px, 15vw, 190px);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 2px #7a1520;
+        opacity: 0.75;
+        pointer-events: none;
+        user-select: none;
+      }
+      .hero > *:not(.big) {
+        position: relative;
+      }
+      .hi {
+        font:
+          italic 26px Georgia,
+          serif;
+        color: var(--mut);
+      }
+      h1 {
+        font-size: clamp(40px, 7vw, 76px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin: 6px 0 16px;
+      }
+      h1 b {
+        background: var(--red);
+        padding: 0 14px;
+        display: inline-block;
+        transform: rotate(-2deg);
+      }
+      .lead {
+        color: #c3c3d0;
+        max-width: 520px;
+        margin-bottom: 22px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        border: 1px solid var(--red);
+        color: #fff;
+        margin: 0 8px 8px 0;
+        transition: 0.2s;
+      }
+      .btn.f {
+        background: var(--red);
+      }
+      .btn:hover {
+        box-shadow: 0 0 28px #ff2d3d66;
+        transform: translateY(-2px);
+      }
+      .stats {
+        display: flex;
+        gap: 28px;
+        margin-top: 22px;
+        flex-wrap: wrap;
+      }
+      .stats b {
+        display: block;
+        font-size: 28px;
+        color: var(--red);
+      }
+      .stats span {
+        font-size: 12px;
+        color: var(--mut);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .pic {
+        position: relative;
+        aspect-ratio: 1;
+        max-width: 420px;
+        margin-left: auto;
+        width: 100%;
+        background: var(--red);
+        border-radius: 6px;
+        overflow: hidden;
+        transform: rotate(2deg);
+        box-shadow: 0 0 70px #ff2d3d44;
+      }
+      .pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.25);
+        mix-blend-mode: multiply;
+      }
+      .pic::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          #0000 0 3px,
+          #0000002e 3px 4px
+        );
+      }
+      .tag {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        z-index: 2;
+        background: #000c;
+        font:
+          11px ui-monospace,
+          monospace;
+        padding: 4px 8px;
+        color: #fff;
+        letter-spacing: 0.1em;
+      }
+      .k {
+        font:
+          12px ui-monospace,
+          monospace;
+        color: var(--red);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      h2 {
+        font-size: clamp(30px, 5vw, 46px);
+        letter-spacing: -0.02em;
+        margin: 6px 0 10px;
+      }
+      .sub {
+        color: var(--mut);
+        max-width: 620px;
+        margin-bottom: 32px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      .c {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px;
+        transition: 0.25s;
+      }
+      .c:hover {
+        border-color: var(--red);
+        transform: translateY(-4px);
+        box-shadow: 0 10px 40px #ff2d3d1f;
+      }
+      .c h3 {
+        font-size: 19px;
+        margin: 8px 0;
+      }
+      .c p {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .pill {
+        display: inline-block;
+        font:
+          11px ui-monospace,
+          monospace;
+        color: var(--red);
+        border: 1px solid #ff2d3d55;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin: 12px 6px 0 0;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      .lk {
+        display: inline-block;
+        margin-top: 14px;
+        color: var(--red);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .lk:hover {
+        text-decoration: underline;
+      }
+      .quote {
+        border-left: 3px solid var(--red);
+        padding: 6px 0 6px 18px;
+        margin-top: 22px;
+        color: #c3c3d0;
+        max-width: 680px;
+      }
+      .contact {
+        text-align: center;
+      }
+      .contact h2 {
+        font-size: clamp(34px, 6vw, 64px);
+      }
+      .contact .sub {
+        margin: 0 auto 26px;
+      }
+      footer {
+        text-align: center;
+        color: var(--mut);
+        font-size: 12px;
+        padding: 30px;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: 0.7s;
+      }
+      .rv.on {
+        opacity: 1;
+        transform: none;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      body {
+        position: relative;
+      }
+      #ag {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 15;
+        overflow: hidden;
+      }
+      .cur {
+        position: absolute;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+        transition: transform 1.4s cubic-bezier(0.5, 0, 0.2, 1);
+        filter: drop-shadow(0 2px 4px #0008);
+      }
+      .cur i {
+        position: absolute;
+        left: 15px;
+        top: 17px;
+        background: var(--c);
+        color: #fff;
+        font:
+          600 10px/1 system-ui,
+          sans-serif;
+        font-style: normal;
+        padding: 4px 7px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+      .sb {
+        position: absolute;
+        pointer-events: none;
+        border: 1.5px solid var(--c);
+        background: color-mix(in srgb, var(--c) 8%, transparent);
+        opacity: 0;
+        transition: all 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+      }
+      .sb s {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        background: #fff;
+        border: 1.5px solid var(--c);
+      }
+      .sb s:nth-child(1) {
+        left: -5px;
+        top: -5px;
+      }
+      .sb s:nth-child(2) {
+        right: -5px;
+        top: -5px;
+      }
+      .sb s:nth-child(3) {
+        left: -5px;
+        bottom: -5px;
+      }
+      .sb s:nth-child(4) {
+        right: -5px;
+        bottom: -5px;
+      }
+      .rv {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .bd {
+        opacity: 0;
+      }
+      .ic {
+        display: block;
+        line-height: 0;
+      }
+      .sb u {
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        margin-top: 8px;
+        transform: translateX(-50%);
+        background: #3b82f6;
+        color: #fff;
+        font:
+          600 10px/1 ui-monospace,
+          monospace;
+        text-decoration: none;
+        padding: 3px 6px;
+        border-radius: 3px;
+        white-space: nowrap;
+      }
+      .pl {
+        position: absolute;
+        color: #3b82f6;
+        font:
+          700 18px/1 ui-monospace,
+          monospace;
+        animation: tw 2.4s infinite;
+      }
+      @keyframes tw {
+        50% {
+          opacity: 0.15;
+          transform: scale(0.5) rotate(45deg);
+        }
+      }
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .pic {
+          margin: 0 auto;
+          max-width: 320px;
+        }
+      }
+
+      #as {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 30;
+        background: #0c0c12e6;
+        color: #fff;
+        border: 1px solid var(--red);
+        border-radius: 99px;
+        padding: 9px 16px;
+        font:
+          600 12px system-ui,
+          sans-serif;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+      }
+      #as:hover {
+        box-shadow: 0 0 22px #ff2d3d66;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="cv"></canvas>
+    <nav>
+      <div>
+        <a href="#home">Home</a><a href="#about">About</a
+        ><a href="#work">Projects</a><a href="#skills">Matrix</a
+        ><a class="cta" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="big">PORTFOLIO</div>
+      <div>
+        <div class="hi">Hello, I'm</div>
+        <h1><b>GANESH KUMAR</b><br />B.Tech Student &amp; Web Developer</h1>
+        <p class="lead">
+          Driven by curiosity and innovation, I turn ideas into reality by building creative web experiences and exploring the power of AI.
+        </p>
+        <a class="btn f" href="#work">Explore My Work</a
+        ><a class="btn" href="#contact">Get in Touch</a>
+        <div class="stats">
+          <div><b>📁</b><span>Projects</span></div>
+          <div><b>GitHub</b><span>Open Source</span></div>
+        </div>
+      </div>
+      <div class="pic">
+        <img alt="Portrait" src="photo.jpg" />
+        <div class="tag"></div>
+      </div>
+    </section>
+
+    <section id="about" class="rv">
+      <div class="k">About</div>
+      <h2>Background &amp; Goals</h2>
+      <p class="sub">
+        I'm a B.Tech student who loves turning ideas into working projects. I enjoy building projects, exploring AI, and turning creative ideas into practical solutions.
+      </p>
+      <div class="grid">
+        <div class="c">
+          <div class="k">Principle</div>
+          <h3>Learn by Building</h3>
+          <p>
+            I turn theoretical knowledge into practical projects and gain experience through hands-on development.
+          </p>
+        </div>
+        <div class="c">
+          <div class="k">Principle</div>
+          <h3>Curious About AI</h3>
+          <p>
+            Exploring AI tools and ideas, and finding practical ways to use them
+            in my projects.
+          </p>
+        </div>
+        <div class="c">
+          <div class="k">Principle</div>
+          <h3>Design Matters</h3>
+          <p>
+            Clean interfaces and small details that make a project feel
+            polished.
+          </p>
+        </div>
+      </div>
+      <div class="quote">
+        Learn something, build something with it, then share it — that is how I
+        grow.
+      </div>
+    </section>
+
+    <section id="work" class="rv">
+      <div class="k">Projects</div>
+      <h2>My Projects</h2>
+      <p class="sub">
+        My main projects, plus everything else in one place — all on GitHub.
+      </p>
+      <div class="grid">
+        <div class="c">
+          <div class="k">Featured · Festival</div>
+          <h3>Dussehra</h3>
+          <p>
+            A festival-themed web project celebrating Dussehra — the victory of
+            good over evil.
+          </p>
+          <span class="pill">Web</span><span class="pill">Festival</span
+          ><br /><a
+            class="lk"
+            href="https://github.com/ganeshkumar-133"
+            target="_blank"
+            rel="noopener"
+            >View on GitHub →</a
+          >
+        </div>
+        <div class="c">
+          <div class="k">Featured · Festival</div>
+          <h3>Krishna</h3>
+          <p>
+            A devotional web project inspired by Lord Krishna, built as a clean,
+            visual experience.
+          </p>
+          <span class="pill">Web</span><span class="pill">Devotional</span
+          ><br /><a
+            class="lk"
+            href="https://github.com/ganeshkumar-133"
+            target="_blank"
+            rel="noopener"
+            >View on GitHub →</a
+          >
+        </div>
+        <div class="c">
+          <div class="k">Featured · Festival</div>
+          <h3>Ganesh Chaturthi</h3>
+          <p>
+            A web project celebrating Ganesh Chaturthi with a colourful festive
+            design.
+          </p>
+          <span class="pill">Web</span><span class="pill">Festival</span
+          ><br /><a
+            class="lk"
+            href="https://github.com/ganeshkumar-133"
+            target="_blank"
+            rel="noopener"
+            >View on GitHub →</a
+          >
+        </div>
+        <div class="c">
+          <div class="k">Featured · Festival</div>
+          <h3>Diwali</h3>
+          <p>A Diwali-themed web project celebrating the festival of lights.</p>
+          <span class="pill">Web</span><span class="pill">Festival</span
+          ><br /><a
+            class="lk"
+            href="https://github.com/ganeshkumar-133"
+            target="_blank"
+            rel="noopener"
+            >View on GitHub →</a
+          >
+        </div>
+        <div class="c wide">
+          <div class="k">Collection</div>
+          <h3>More Projects</h3>
+          <p>
+            All my other projects, experiments and practice work together in one
+            place on GitHub.
+          </p>
+          <span class="pill">Mixed</span><span class="pill">Open Source</span
+          ><br /><a
+            class="lk"
+            href="https://github.com/ganeshkumar-133"
+            target="_blank"
+            rel="noopener"
+            >View on GitHub →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="rv">
+      <div class="k">Matrix</div>
+      <h2>Skills &amp; Learning</h2>
+      <p class="sub">What I am learning and building with during my B.Tech.</p>
+      <div class="grid">
+        <div class="c">
+          <h3>Learning AI</h3>
+          <p>
+            Exploring AI tools, prompt engineering and small AI-powered
+            projects.
+          </p>
+        </div>
+        <div class="c">
+          <h3>Frontend</h3>
+          <p>HTML, CSS, JavaScript, responsive design and animations.</p>
+        </div>
+        <div class="c">
+          <h3>Programming &amp; Development</h3>
+          <p>
+            Python, Java, C, data structures, problem solving and databases
+            from my coursework.
+          </p>
+        </div>
+        <div class="c">
+          <h3>Developer &amp; Ecosystem</h3>
+          <p>
+            Git, GitHub, VS Code, AI tools, and project deployment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact rv">
+      <div class="k">Contact</div>
+      <h2>Let's Architect Something Extraordinary.</h2>
+      <p class="sub">
+      </p>
+      <a class="btn f" id="em" href="#" role="button">✉ Email</a
+      ><a
+        class="btn"
+        href="https://github.com/ganeshkumar-133"
+        target="_blank"
+        rel="noopener"
+        >GitHub</a
+      ><a
+        class="btn"
+        href="https://www.linkedin.com/in/ganesh-kumar-papisetty-3a6b54409/"
+        target="_blank"
+        rel="noopener"
+        >LinkedIn</a
+      >
+    </section>
+    <footer>© 2026 Ganesh Kumar</footer>
+
+    <script>
+      const io = new IntersectionObserver(
+        (e) =>
+          e.forEach((x) => x.isIntersecting && x.target.classList.add("on")),
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".rv").forEach((e) => io.observe(e));
+      const cv = document.getElementById("cv"),
+        g = cv.getContext("2d");
+      let P = [],
+        m = { x: -99, y: -99 };
+      function rs() {
+        cv.width = innerWidth;
+        cv.height = innerHeight;
+      }
+      rs();
+      addEventListener("resize", rs);
+      addEventListener("pointermove", (e) => {
+        m = { x: e.clientX, y: e.clientY };
+        P.push({
+          x: m.x,
+          y: m.y,
+          l: 1,
+          c: Math.random() < 0.7 ? "255,45,61" : "59,130,246",
+        });
+      });
+      (function a() {
+        g.clearRect(0, 0, cv.width, cv.height);
+        P = P.filter((p) => p.l > 0);
+        P.forEach((p) => {
+          p.l -= 0.02;
+          g.fillStyle = `rgba(${p.c},${p.l})`;
+          g.beginPath();
+          g.arc(p.x, p.y, Math.max(0.1, 3 * p.l), 0, 7);
+          g.fill();
+        });
+        requestAnimationFrame(a);
+      })();
+      const NM = [
+        ["Agent-01", "#3b82f6"],
+        ["Designer", "#22c55e"],
+        ["Reviewer", "#f59e0b"],
+        ["Builder", "#ff2d3d"],
+        ["Claude", "#a855f7"],
+      ];
+      const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+        ease = (t) => 1 - Math.pow(1 - t, 3);
+      const L = document.createElement("div");
+      L.id = "ag";
+      document.body.appendChild(L);
+      const ARW = (c) =>
+        '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="' +
+        c +
+        '" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+      const IBM =
+        '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 3h8M8 21h8M12 3v18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+      const W = NM.map(([n, c]) => {
+        const cur = document.createElement("div");
+        cur.className = "cur";
+        cur.style.setProperty("--c", c);
+        cur.innerHTML = '<b class="ic">' + ARW(c) + "</b>";
+        const box = document.createElement("div");
+        box.className = "sb";
+        box.style.setProperty("--c", c);
+        box.innerHTML = "<s></s><s></s><s></s><s></s><u></u>";
+        L.append(box, cur);
+        return { cur, box, c, ic: cur.firstChild, dm: box.lastChild };
+      });
+      for (let i = 0; i < 9; i++) {
+        const p = document.createElement("span");
+        p.className = "pl";
+        p.textContent = "+";
+        p.style.left = Math.random() * 95 + "%";
+        p.style.top = 90 + Math.random() * (innerHeight - 140) + "px";
+        p.style.animationDelay = Math.random() * 2 + "s";
+        L.append(p);
+      }
+      const TS = ".big,.hi,h1,.lead,.btn,.stats,.pic,.k,h2,.sub,.c,.quote";
+      const T = [...document.querySelectorAll(TS)].filter(
+        (e) => !e.closest(".c") || e.classList.contains("c"),
+      );
+      const TXT = (e) => e.matches(".big,.hi,h1,.lead,.k,h2,.sub,.quote");
+      const Q = [];
+      if (!RM) {
+        T.forEach((e) => e.classList.add("bd"));
+        const o = new IntersectionObserver(
+          (es) =>
+            es.forEach((x) => {
+              if (x.isIntersecting) {
+                o.unobserve(x.target);
+                Q.push(x.target);
+              }
+            }),
+          { threshold: 0.2 },
+        );
+        T.forEach((e) => o.observe(e));
+      }
+      function sync(w, r) {
+        const s = w.box.style,
+          X = scrollX,
+          Y = scrollY;
+        s.left = r.left + X - 4 + "px";
+        s.top = r.top + Y - 4 + "px";
+        s.width = r.width + 8 + "px";
+        s.height = r.height + 8 + "px";
+      }
+      async function build(w, el) {
+        const txt = TXT(el),
+          img = el.classList.contains("pic"),
+          r0 = el.getBoundingClientRect(),
+          X = scrollX,
+          Y = scrollY;
+        const bt = getComputedStyle(el).transform,
+          B = bt === "none" ? "" : " " + bt;
+        const dx = (Math.random() - 0.5) * 260,
+          dy = 60 + Math.random() * 90,
+          rot = (Math.random() - 0.5) * 14;
+        w.box.style.transition = "none";
+        w.box.style.opacity = 0;
+        w.cur.style.transition = "transform .6s cubic-bezier(.5,0,.2,1)";
+        w.ic.innerHTML = txt ? IBM : ARW(w.c);
+        w.ic.style.transform = txt ? "translate(-8px,-10px)" : "";
+        w.cur.style.transform = txt
+          ? "translate(" +
+            (r0.left + X) +
+            "px," +
+            (r0.top + Y + r0.height / 2) +
+            "px)"
+          : "translate(" +
+            (r0.right + X + dx) +
+            "px," +
+            (r0.bottom + Y + dy) +
+            "px)";
+        await sleep(650);
+        el.style.transition = "none";
+        w.cur.style.transition = "none";
+        w.dm.textContent = Math.round(r0.width) + " × " + Math.round(r0.height);
+        w.box.style.opacity = 1;
+        const D = txt ? 1200 : 1300,
+          t0 = performance.now();
+        await new Promise((res) => {
+          (function f(now) {
+            const p = Math.min(1, (now - t0) / D),
+              e = ease(p);
+            if (txt) {
+              el.style.opacity = 1;
+              el.style.clipPath =
+                "inset(-12px " + (1 - e) * 100 + "% -12px -12px)";
+            } else {
+              el.style.opacity = Math.min(1, p * 3);
+              el.style.transform =
+                "translate(" +
+                dx * (1 - e) +
+                "px," +
+                dy * (1 - e) +
+                "px) rotate(" +
+                rot * (1 - e) +
+                "deg)" +
+                B;
+              if (img)
+                el.style.filter =
+                  "blur(" +
+                  (1 - e) * 14 +
+                  "px) saturate(" +
+                  (1 + (1 - e) * 2) +
+                  ")";
+            }
+            const r = el.getBoundingClientRect(),
+              x = scrollX,
+              y = scrollY;
+            sync(w, r);
+            w.cur.style.transform = txt
+              ? "translate(" +
+                (r.left + x + r.width * e) +
+                "px," +
+                (r.top + y + r.height / 2) +
+                "px)"
+              : "translate(" + (r.right + x) + "px," + (r.bottom + y) + "px)";
+            p < 1 ? requestAnimationFrame(f) : res();
+          })(performance.now());
+        });
+        await sleep(320);
+        w.box.style.transition = "opacity .4s";
+        w.box.style.opacity = 0;
+        el.style.transition = "";
+        el.style.transform = "";
+        el.style.clipPath = "";
+        el.style.filter = "";
+        el.style.opacity = "";
+        el.classList.remove("bd");
+      }
+      function idle(w) {
+        const v = T.filter((e) => !e.classList.contains("bd")).filter((e) => {
+          const r = e.getBoundingClientRect();
+          return (
+            r.bottom > 60 &&
+            r.top < innerHeight - 60 &&
+            r.width > 24 &&
+            r.height > 8
+          );
+        });
+        if (!v.length) return;
+        const e = v[(Math.random() * v.length) | 0],
+          r = e.getBoundingClientRect(),
+          X = scrollX,
+          Y = scrollY;
+        w.ic.innerHTML = ARW(w.c);
+        w.ic.style.transform = "";
+        w.cur.style.transition = "";
+        w.box.style.transition = "";
+        sync(w, r);
+        w.dm.textContent = Math.round(r.width) + " × " + Math.round(r.height);
+        w.box.style.opacity = 1;
+        w.cur.style.transform =
+          "translate(" +
+          (r.left + X + r.width * (0.35 + Math.random() * 0.6)) +
+          "px," +
+          (r.top + Y + r.height * (0.4 + Math.random() * 0.5)) +
+          "px)";
+      }
+      W.forEach((w, i) => {
+        w.cur.style.transform =
+          "translate(" +
+          Math.random() * innerWidth +
+          "px," +
+          Math.random() * 300 +
+          "px)";
+        (async () => {
+          await sleep(300 + i * 350);
+          let nx = 0;
+          for (;;) {
+            const el = Q.shift();
+            if (el) await build(w, el);
+            else {
+              if (Date.now() > nx) {
+                idle(w);
+                nx = Date.now() + 2800 + Math.random() * 2200;
+              }
+              await sleep(150);
+            }
+          }
+        })();
+      });
+
+      /* ---- AUTO SCROLL ---- */
+      (() => {
+        const SPEED = 115;
+        let on = !RM,
+          hold = false,
+          pos = scrollY,
+          last = 0,
+          done = false,
+          rt;
+        const b = document.createElement("button");
+        b.id = "as";
+        document.body.appendChild(b);
+        const lab = () => {
+          b.textContent = done
+            ? "↑ Replay"
+            : on
+              ? "❚❚ Auto-scroll"
+              : "▶ Auto-scroll";
+        };
+        lab();
+        const max = () => document.documentElement.scrollHeight - innerHeight;
+        const waiting = () =>
+          T.some((e) => {
+            if (!e.classList.contains("bd")) return false;
+            const r = e.getBoundingClientRect();
+            return r.bottom > 0 && r.top < innerHeight - 60;
+          });
+        function user() {
+          if (!on) return;
+          hold = true;
+          clearTimeout(rt);
+          rt = setTimeout(() => {
+            hold = false;
+            pos = scrollY;
+            last = 0;
+          }, 6000);
+        }
+        ["wheel", "touchstart", "keydown"].forEach((ev) =>
+          addEventListener(ev, user, { passive: true }),
+        );
+        b.onclick = () => {
+          if (done) {
+            done = false;
+            on = true;
+            pos = 0;
+            scrollTo({ top: 0, behavior: "instant" });
+            T.forEach((e) => {});
+          } else {
+            on = !on;
+            hold = false;
+            pos = scrollY;
+          }
+          last = 0;
+          lab();
+        };
+        function tick(now) {
+          requestAnimationFrame(tick);
+          if (!last) {
+            last = now;
+            return;
+          }
+          const dt = Math.min(0.05, (now - last) / 1000);
+          last = now;
+          if (!on || hold || done) return;
+          if (waiting()) return;
+          pos += SPEED * dt;
+          if (pos >= max()) {
+            pos = max();
+            done = true;
+            lab();
+          }
+          scrollTo({ top: pos, behavior: "instant" });
+        }
+        setTimeout(() => requestAnimationFrame(tick), 2800);
+      })();
+      (() => {
+        const a = document.getElementById("em"),
+          u = "ganeshkumarpapisetty",
+          d = "gmail.com";
+        let s = false;
+        a.addEventListener("click", (e) => {
+          if (s) return;
+          e.preventDefault();
+          s = true;
+          a.textContent = u + "@" + d;
+          a.href = "mailto:" + u + "@" + d;
+        });
+      })();
+    </script>
+  </body>
+</html>
